@@ -1,0 +1,57 @@
+{
+  "name": "n8n-nodes-komently",
+  "version": "0.1.0",
+  "description": "n8n community node for Komently: Instagram and Facebook comment-to-DM automations, leads, contacts, tracked links and webhook triggers",
+  "license": "MIT",
+  "homepage": "https://komently.com/developers/",
+  "keywords": [
+    "n8n-community-node-package",
+    "komently",
+    "instagram",
+    "facebook",
+    "comment-to-dm",
+    "dm automation",
+    "lead capture"
+  ],
+  "author": {
+    "name": "Komently",
+    "email": "support@komently.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SarbudeenDeveloper/n8n-nodes-komently.git"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/KomentlyApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Komently/Komently.node.js",
+      "dist/nodes/Komently/KomentlyTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "*",
+    "eslint": "9.32.0",
+    "prettier": "3.6.2",
+    "release-it": "^21.1.0",
+    "typescript": "5.9.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

@@ -1,0 +1,21 @@
+{
+	"node": "n8n-nodes-komently.komently",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": [
+		"Marketing & Content",
+		"Communication"
+	],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://komently.com/developers/"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/SarbudeenDeveloper/n8n-nodes-komently#readme"
+			}
+		]
+	}
+}
