@@ -361,10 +361,18 @@ export const fieldProperties: INodeProperties[] = [
 		default: '',
 		description:
 			'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
-		displayOptions: {
-			show: { resource: ['account', 'automation'], operation: ['get', 'getPosts', 'syncPosts', 'create'] },
-			hide: { resource: ['automation'], operation: ['get'] },
-		},
+		displayOptions: show('account', ['get', 'getPosts', 'syncPosts']),
+	},
+	{
+		displayName: 'Account Name or ID',
+		name: 'accountId',
+		type: 'options',
+		typeOptions: { loadOptionsMethod: 'getAccounts' },
+		required: true,
+		default: '',
+		description:
+			'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
+		displayOptions: show('automation', ['create']),
 	},
 	{
 		displayName: 'Automation ID',
@@ -588,13 +596,7 @@ export const fieldProperties: INodeProperties[] = [
 		type: 'boolean',
 		default: false,
 		description: 'Whether to return all results or only up to a given limit',
-		displayOptions: {
-			show: {
-				resource: ['account', 'automation', 'lead', 'contact', 'trackedLink', 'connectionLink'],
-				operation: ['getAll', 'getPosts'],
-			},
-			hide: { resource: ['account'], operation: ['getAll'] },
-		},
+		displayOptions: { show: { resource: ['automation', 'lead', 'contact', 'trackedLink', 'connectionLink'], operation: ['getAll'] } },
 	},
 	{
 		displayName: 'Limit',
@@ -603,14 +605,24 @@ export const fieldProperties: INodeProperties[] = [
 		typeOptions: { minValue: 1 },
 		default: 50,
 		description: 'Max number of results to return',
-		displayOptions: {
-			show: {
-				resource: ['account', 'automation', 'lead', 'contact', 'trackedLink', 'connectionLink'],
-				operation: ['getAll', 'getPosts'],
-				returnAll: [false],
-			},
-			hide: { resource: ['account'], operation: ['getAll'] },
-		},
+		displayOptions: { show: { resource: ['automation', 'lead', 'contact', 'trackedLink', 'connectionLink'], operation: ['getAll'], returnAll: [false] } },
+	},
+	{
+		displayName: 'Return All',
+		name: 'returnAll',
+		type: 'boolean',
+		default: false,
+		description: 'Whether to return all results or only up to a given limit',
+		displayOptions: { show: { resource: ['account'], operation: ['getPosts'] } },
+	},
+	{
+		displayName: 'Limit',
+		name: 'limit',
+		type: 'number',
+		typeOptions: { minValue: 1 },
+		default: 50,
+		description: 'Max number of results to return',
+		displayOptions: { show: { resource: ['account'], operation: ['getPosts'], returnAll: [false] } },
 	},
 
 	// ---------- lists: filters ----------
