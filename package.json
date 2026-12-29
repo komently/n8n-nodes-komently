@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-komently",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "n8n community node for Komently: Instagram and Facebook comment-to-DM automations, leads, contacts, tracked links and webhook triggers",
   "license": "MIT",
   "homepage": "https://komently.com/developers/",
